@@ -1,8 +1,8 @@
 {
-  "name": "template_repo",
+  "name": "weather-app",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "eslint.config.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "webpack",
@@ -11,16 +11,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/alam-afroz/template_repo.git"
+    "url": "git+https://github.com/alam-afroz/Weather-App.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "bugs": {
-    "url": "https://github.com/alam-afroz/template_repo/issues"
+    "url": "https://github.com/alam-afroz/Weather-App/issues"
   },
-  "homepage": "https://github.com/alam-afroz/template_repo#readme",
+  "homepage": "https://github.com/alam-afroz/Weather-App#readme",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "css-loader": "^7.1.4",
@@ -29,6 +29,7 @@
     "html-loader": "^5.1.0",
     "html-webpack-plugin": "^5.6.7",
     "style-loader": "^4.0.0",
+    "typescript-eslint": "^8.62.1",
     "webpack": "^5.108.3",
     "webpack-cli": "^7.1.0",
     "webpack-dev-server": "^5.2.6"
