@@ -8,15 +8,18 @@
     <body>
         <header></header>
         <div class="container">
-            <form>
+            <form novalidate>
                 <input
                     type="text"
                     name="location"
                     id="location"
                     placeholder="Search a city ,e.g. Kolkata,Paris,Tokyo.."
+                    aria-describedby="error_input"
                     required
                 />
-                <button type="submit">See Weather</button>
+                <span id="error_input" aria-live="polite"></span>
+                <button type="submit" id="submit">See Weather</button>
+                <span id="clear_input">X</span>
             </form>
         </div>
     </body>
