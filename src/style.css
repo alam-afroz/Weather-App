@@ -1,0 +1,92 @@
+@import url("https://fonts.googleapis.com/css2?family=Kulim+Park:ital,wght@0,200;0,300;0,400;0,600;0,700;1,200;1,300;1,400;1,600;1,700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+}
+:root {
+  --weather-box-color: rgb(255, 255, 255);
+}
+body {
+  background: url(./assets/background.jpeg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  min-height: 100vh;
+  min-width: 100vw;
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.container {
+  background-color: rgba(255, 255, 255, 0.372);
+  width: 90vw;
+  height: 90vh;
+  position: relative;
+  bottom: 16px;
+  border-radius: 24px;
+  border: 2px solid var(--weather-box-color);
+  box-shadow: 0px 0px 8px 1px var(--weather-box-color);
+}
+.header {
+  height: 15%;
+  display: grid;
+  grid-template-columns: 20% 80%;
+
+  /* justify-content: center;
+  align-items: center; */
+}
+.logo {
+  display: grid;
+  grid-template-rows: 70% 30%;
+}
+#logo_img {
+  height: 48px;
+  justify-self: center;
+  align-self: end;
+}
+#logo_text {
+  font-family: "Kulim Park", sans-serif;
+  font-weight: 600;
+  color: rgb(255, 255, 255);
+  justify-self: center;
+  font-size: 1.1rem;
+  text-shadow: 0px 2px 2px black;
+}
+form {
+  justify-self: center;
+  align-self: end;
+  border: 3px groove black;
+  height: 40%;
+  width: 65%;
+  display: grid;
+  grid-template-columns: 70% 20% 10%;
+  grid-template-rows: 100%;
+  align-items: center;
+}
+input {
+  all: unset;
+  /* width: ; */
+  grid-column: 1/2;
+  align-self: center;
+}
+#submit {
+  grid-row: 1/2;
+  grid-column: 2/3;
+}
+#clear_input {
+  grid-row: 1/2;
+  grid-column: 3/4;
+}
+#error_input {
+  margin: 8px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  color: rgb(5, 17, 246);
+  /* text-align: center; */
+  justify-self: center;
+  background-color: rgba(185, 194, 255, 0.821);
+  /* position: sticky; */
+}

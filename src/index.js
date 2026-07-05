@@ -1,5 +1,7 @@
 import { getWeatherForLocation } from "./weather.js";
 
+import "./style.css";
+
 function getInputLocation() {
   const form = document.querySelector("form");
   form.addEventListener("submit", (e) => {
