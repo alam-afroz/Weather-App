@@ -41,8 +41,14 @@ async function getWeatherForLocation(location) {
 
     // return locationWeather;
   } catch (e) {
-    alert("city name wrong");
+    // alert("city name wrong");
+    errorMessage();
   }
+}
+
+function errorMessage() {
+  document.getElementById("error_input").classList.add("error");
+  document.getElementById("error_input").textContent = "City name not real";
 }
 
 export { fetchDataForLocation, getWeatherForLocation };

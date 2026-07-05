@@ -120,16 +120,26 @@ input {
   color: rgba(255, 0, 0, 0.367);
   outline: 3px solid rgba(255, 0, 0, 0.308);
 }
-#error_input {
+.error {
   margin: 8px;
-  padding: 4px 12px;
+  height: 32px;
+  width: 16vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* padding: 8px; */
   border-radius: 12px;
   color: rgb(5, 17, 246);
   /* text-align: center; */
   justify-self: center;
-  background-color: rgba(185, 194, 255, 0.821);
-  /* position: sticky; */
+  background-color: rgba(185, 194, 255, 0.663);
+
+  position: sticky;
 }
+#error_input:hover {
+  background-color: rgb(185, 194, 255);
+}
+
 .weather_box {
   background-color: rgba(255, 255, 255, 0);
   grid-row: 3/4;
