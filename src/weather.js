@@ -1,3 +1,5 @@
+import { renderTodaySection } from "./dom.js";
+
 async function fetchDataForLocation(location) {
   console.log("city entered :", location);
   try {
@@ -30,10 +32,16 @@ async function getWeatherForLocation(location) {
       windSpeed: locationData.currentConditions.windspeed,
       sunrise: locationData.currentConditions.sunrise,
       sunset: locationData.currentConditions.sunset,
+      timestamp: locationData.currentConditions.datetime,
     };
+    localStorage.setItem("city", location);
+
     localStorage.setItem("weatherObject", JSON.stringify(locationWeather));
+    // renderTodaySection();
+
+    // return locationWeather;
   } catch (e) {
-    console.log("city name wrong");
+    alert("city name wrong");
   }
 }
 

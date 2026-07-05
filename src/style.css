@@ -29,18 +29,24 @@ body {
   border-radius: 24px;
   border: 2px solid var(--weather-box-color);
   box-shadow: 0px 0px 8px 1px var(--weather-box-color);
+  display: grid;
+  grid-template-rows: 15% 2% 83%;
 }
 .header {
   height: 15%;
   display: grid;
   grid-template-columns: 20% 80%;
-
+  grid-row: 1/2;
   /* justify-content: center;
   align-items: center; */
 }
 .logo {
   display: grid;
   grid-template-rows: 70% 30%;
+  justify-self: start;
+  align-self: start;
+  margin-left: 16px;
+  margin-top: 16px;
 }
 #logo_img {
   height: 48px;
@@ -56,29 +62,63 @@ body {
   text-shadow: 0px 2px 2px black;
 }
 form {
-  justify-self: center;
+  justify-self: start;
   align-self: end;
-  border: 3px groove black;
+  border: 3px solid rgb(255, 255, 255);
   height: 40%;
   width: 65%;
+  margin-left: 6%;
   display: grid;
   grid-template-columns: 70% 20% 10%;
   grid-template-rows: 100%;
   align-items: center;
+  box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.461);
+  border-radius: 32px;
 }
 input {
   all: unset;
   /* width: ; */
   grid-column: 1/2;
   align-self: center;
+  padding-left: 10px;
+  color: #25acff;
+  font-size: 1.2rem;
 }
 #submit {
+  all: unset;
   grid-row: 1/2;
   grid-column: 2/3;
+  background-color: white;
+  align-self: center;
+  justify-self: end;
+  /* height: 75%; */
+  padding: 5px;
+  border-radius: 8px;
+  text-wrap: nowrap;
+  font-size: 14px;
+  color: gray;
+  box-shadow: 0px 0px 4px black;
+}
+#submit:hover {
+  cursor: pointer;
+  background-color: black;
+  color: white;
 }
 #clear_input {
   grid-row: 1/2;
   grid-column: 3/4;
+  font-weight: bold;
+  background-color: rgba(255, 255, 255, 0.316);
+  justify-self: center;
+  padding: 2px 8px;
+  border-radius: 8px;
+  color: gray;
+  outline: 3px solid rgb(145, 145, 145);
+}
+#clear_input:hover {
+  cursor: pointer;
+  color: rgba(255, 0, 0, 0.367);
+  outline: 3px solid rgba(255, 0, 0, 0.308);
 }
 #error_input {
   margin: 8px;
@@ -89,4 +129,114 @@ input {
   justify-self: center;
   background-color: rgba(185, 194, 255, 0.821);
   /* position: sticky; */
+}
+.weather_box {
+  background-color: rgba(255, 255, 255, 0);
+  grid-row: 3/4;
+  margin: 8px;
+  border-radius: 20px;
+  display: grid;
+  grid-template-columns: 40% 30% 30%;
+  grid-template-rows: 1fr 1fr 1fr;
+  /* gap: 8px; */
+}
+.today_section {
+  margin: 0px 4px;
+  /* height: 90%; */
+  background-color: rgba(255, 255, 255, 0.5);
+
+  box-shadow: 1px 1px 8px rgba(0, 0, 0, 0.6);
+  grid-row: 1/4;
+  grid-column: 1/2;
+  border-radius: 20px;
+  display: grid;
+  grid-template-rows: 50% 16% 16% 16% 2%;
+  grid-template-columns: 50% 25% 25%;
+}
+.icon {
+  grid-column: 1/4;
+  grid-row: 1/2;
+  justify-self: center;
+  align-self: center;
+  font-size: 4rem;
+}
+.city {
+  grid-column: 1/2;
+  grid-row: 2/3;
+}
+.today {
+  grid-column: 2/4;
+  grid-row: 2/3;
+}
+.temperature {
+  grid-column: 1/2;
+  grid-row: 3/4;
+}
+.celcius {
+  grid-column: 2/3;
+  grid-row: 3/4;
+}
+.fahrenheit {
+  grid-column: 3/4;
+  grid-row: 3/4;
+}
+.condition {
+  grid-column: 1/2;
+  grid-row: 4/5;
+}
+
+#celcius,
+#fahrenheit {
+  height: 24px;
+  width: 24px;
+  background-color: black;
+}
+
+.tomorrow_section {
+  margin: 0px 4px;
+
+  /* height: 90%; */
+  background-color: rgba(255, 255, 255, 0.5);
+
+  box-shadow: 1px 1px 8px rgba(0, 0, 0, 0.6);
+
+  grid-row: 1/4;
+  grid-column: 3/4;
+  border-radius: 20px;
+}
+.feels_like_section {
+  margin: 4px 4px;
+
+  /* height: 90%; */
+  background-color: rgba(255, 255, 255, 0.5);
+
+  box-shadow: 1px 1px 8px rgba(0, 0, 0, 0.6);
+
+  grid-row: 1/2;
+  grid-column: 2/3;
+  border-radius: 20px;
+}
+.humidity_and_windspeed_section {
+  margin: 4px 4px;
+
+  /* height: 90%; */
+  background-color: rgba(255, 255, 255, 0.5);
+
+  box-shadow: 1px 1px 8px rgba(0, 0, 0, 0.6);
+
+  grid-row: 2/3;
+  grid-column: 2/3;
+  border-radius: 20px;
+}
+.sunrise_and_sunset_section {
+  margin: 4px 4px;
+
+  /* height: 90%; */
+  background-color: rgba(255, 255, 255, 0.5);
+
+  box-shadow: 1px 1px 8px rgba(0, 0, 0, 0.6);
+
+  grid-row: 3/4;
+  grid-column: 2/3;
+  border-radius: 20px;
 }

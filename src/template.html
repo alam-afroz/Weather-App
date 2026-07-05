@@ -22,11 +22,43 @@
             required
           />
           <span id="error_input" aria-live="polite"></span>
-          <button type="submit" id="submit">See Weather</button>
+          <button type="submit" id="submit">Weather here</button>
           <span id="clear_input">X</span>
         </form>
       </div>
-      <div class="weather_box"></div>
+      <div class="weather_box">
+        <div class="today_section">
+          <div class="icon">ICON</div>
+          <p class="city">City</p>
+          <p class="today">Date</p>
+          <p class="temperature">
+            <span class="temperature_value">33</span><sup>°</sup>
+          </p>
+          <p class="celcius">
+            <label for="celcius">C</label>
+            <input
+              type="checkbox"
+              name="celcius"
+              id="celcius"
+              value="celcius"
+            />
+          </p>
+          <p class="fahrenheit">
+            <label for="fahrenheit">F</label>
+            <input
+              type="checkbox"
+              name="fahrenheit"
+              id="fahrenheit"
+              value="fahrenheit"
+            />
+          </p>
+          <p class="condition">condition</p>
+        </div>
+        <div class="feels_like_section"></div>
+        <div class="humidity_and_windspeed_section"></div>
+        <div class="sunrise_and_sunset_section"></div>
+        <div class="tomorrow_section"></div>
+      </div>
       <footer></footer>
     </div>
   </body>
