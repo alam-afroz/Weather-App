@@ -28,11 +28,13 @@
       </div>
       <div class="weather_box">
         <div class="today_section">
-          <div class="icon">ICON</div>
-          <p class="city">City</p>
-          <p class="today">Date</p>
+          <div class="icon"></div>
+          <p class="city"></p>
+          <p class="today"></p>
+
           <p class="temperature">
-            <span class="temperature_value">33</span><sup>°</sup>
+            <span class="temperature_value"></span><sup>°</sup
+            ><span class="temperature_unit">C</span>
           </p>
           <p class="celcius">
             <label for="celcius">C</label>
@@ -52,12 +54,33 @@
               value="fahrenheit"
             />
           </p>
-          <p class="condition">condition</p>
+          <p class="condition"></p>
         </div>
-        <div class="feels_like_section"></div>
-        <div class="humidity_and_windspeed_section"></div>
-        <div class="sunrise_and_sunset_section"></div>
-        <div class="tomorrow_section"></div>
+        <div class="feels_like_section">
+          <span class="feels_like"></span><sup>°</sup
+          ><span class="feels_like_unit">C</span>
+        </div>
+        <div class="humidity_and_windspeed_section">
+          <p class="humidity"></p>
+          <p class="windspeed"></p>
+          <p>
+            <label for="miles" class="miles">mph</label>
+            <input type="checkbox" name="miles" id="miles" value="miles" />
+          </p>
+        </div>
+        <div class="sunrise_and_sunset_section">
+          <p class="sunrise"></p>
+          <p class="sunset"></p>
+        </div>
+        <div class="tomorrow_section">
+          <p class="tomorrow">Tomorrow</p>
+          <p class="tomorrow_date"></p>
+          <p class="tomorrow_temp">
+            <span class="tomorrow_temperature"></span> <sup>°</sup
+            ><span class="tomorrow_temperature_unit">C</span>
+          </p>
+          <p class="tomorrow_condition"></p>
+        </div>
       </div>
       <footer></footer>
     </div>

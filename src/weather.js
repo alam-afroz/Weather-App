@@ -25,6 +25,9 @@ async function getWeatherForLocation(location) {
     const locationWeather = {
       city: locationData.address.toUpperCase(),
       today: locationData.days[0].datetime,
+      tomorrow: locationData.days[1].datetime,
+      tomorrowTemperature: locationData.days[1].temp,
+      tomorrowCondition: locationData.days[1].conditions,
       temperature: locationData.currentConditions.temp,
       condition: locationData.currentConditions.conditions,
       feelsLike: locationData.currentConditions.feelslike,
@@ -37,9 +40,6 @@ async function getWeatherForLocation(location) {
     localStorage.setItem("city", location);
 
     localStorage.setItem("weatherObject", JSON.stringify(locationWeather));
-    // renderTodaySection();
-
-    // return locationWeather;
   } catch (e) {
     // alert("city name wrong");
     errorMessage();
@@ -48,7 +48,8 @@ async function getWeatherForLocation(location) {
 
 function errorMessage() {
   document.getElementById("error_input").classList.add("error");
-  document.getElementById("error_input").textContent = "City name not real";
+  document.getElementById("error_input").textContent =
+    "City name was not real, try again";
 }
 
 export { fetchDataForLocation, getWeatherForLocation };

@@ -37,8 +37,6 @@ body {
   display: grid;
   grid-template-columns: 20% 80%;
   grid-row: 1/2;
-  /* justify-content: center;
-  align-items: center; */
 }
 .logo {
   display: grid;
@@ -75,9 +73,9 @@ form {
   box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.461);
   border-radius: 32px;
 }
-input {
+input[type="text"] {
   all: unset;
-  /* width: ; */
+
   grid-column: 1/2;
   align-self: center;
   padding-left: 10px;
@@ -91,7 +89,7 @@ input {
   background-color: white;
   align-self: center;
   justify-self: end;
-  /* height: 75%; */
+
   padding: 5px;
   border-radius: 8px;
   text-wrap: nowrap;
@@ -123,14 +121,15 @@ input {
 .error {
   margin: 8px;
   height: 32px;
-  width: 16vw;
+  /* width: 16vw; */
   display: flex;
   align-items: center;
   justify-content: center;
-  /* padding: 8px; */
-  border-radius: 12px;
+  text-wrap: nowrap;
+  padding: 0px 8px;
+  border-radius: 8px;
   color: rgb(5, 17, 246);
-  /* text-align: center; */
+
   justify-self: center;
   background-color: rgba(185, 194, 255, 0.663);
 
@@ -146,13 +145,10 @@ input {
   margin: 8px;
   border-radius: 20px;
   display: grid;
-  grid-template-columns: 40% 30% 30%;
+  grid-template-columns: 30% 40% 30%;
   grid-template-rows: 1fr 1fr 1fr;
-  /* gap: 8px; */
 }
 .today_section {
-  margin: 0px 4px;
-  /* height: 90%; */
   background-color: rgba(255, 255, 255, 0.5);
 
   box-shadow: 1px 1px 8px rgba(0, 0, 0, 0.6);
@@ -160,8 +156,11 @@ input {
   grid-column: 1/2;
   border-radius: 20px;
   display: grid;
-  grid-template-rows: 50% 16% 16% 16% 2%;
+  grid-template-rows: 50% 10% 12% 16% 12%;
   grid-template-columns: 50% 25% 25%;
+  font-size: 1.2rem;
+  color: rgb(4, 55, 132);
+  text-wrap: nowrap;
 }
 .icon {
   grid-column: 1/4;
@@ -173,39 +172,69 @@ input {
 .city {
   grid-column: 1/2;
   grid-row: 2/3;
+  font-size: 1.5rem;
+  text-align: center;
+  font-weight: 600;
+  justify-self: end;
+  align-self: end;
 }
 .today {
   grid-column: 2/4;
   grid-row: 2/3;
+  font-size: 1.5rem;
+  text-align: center;
+  justify-self: start;
+  align-self: end;
 }
 .temperature {
   grid-column: 1/2;
   grid-row: 3/4;
+  font-size: 2.5rem;
+  font-weight: bold;
+  justify-self: end;
+  text-align: end;
 }
 .celcius {
   grid-column: 2/3;
   grid-row: 3/4;
+  align-self: end;
+  justify-self: center;
+  padding-bottom: 8px;
 }
 .fahrenheit {
   grid-column: 3/4;
   grid-row: 3/4;
+  align-self: end;
+  justify-self: start;
+  padding-bottom: 8px;
 }
 .condition {
-  grid-column: 1/2;
+  grid-column: 1/4;
   grid-row: 4/5;
+  font-size: 1.5rem;
+  font-weight: 500;
+  align-self: start;
+  /* padding: 0px 24px; */
+  text-align: center;
 }
-
-#celcius,
-#fahrenheit {
-  height: 24px;
-  width: 24px;
-  background-color: black;
+input[type="checkbox"] {
+  appearance: none;
+  cursor: pointer;
+  width: 28px;
+  height: 12px;
+  background-color: rgba(200, 221, 255, 0.677);
+  border: 2px solid rgba(107, 151, 255, 0.757);
+  border-radius: 12px;
+}
+input[type="checkbox"]:checked {
+  background-color: rgba(84, 255, 133, 0.834);
+  border: 2px solid rgba(107, 151, 255, 0.757);
+  border-radius: 12px;
 }
 
 .tomorrow_section {
   margin: 0px 4px;
 
-  /* height: 90%; */
   background-color: rgba(255, 255, 255, 0.5);
 
   box-shadow: 1px 1px 8px rgba(0, 0, 0, 0.6);
@@ -213,11 +242,30 @@ input {
   grid-row: 1/4;
   grid-column: 3/4;
   border-radius: 20px;
+
+  display: grid;
+  grid-template-rows: 20% 10% 10% 10% 50%;
+  justify-items: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: rgba(55, 4, 132, 0.548);
+}
+.tomorrow {
+  font-size: 2rem;
+
+  grid-row: 1/2;
+}
+
+.tomorrow_date,
+.tomorrow_temp,
+.tomorrow_condition {
+  border-bottom: 2px solid rgba(76, 0, 255, 0.282);
 }
 .feels_like_section {
   margin: 4px 4px;
 
-  /* height: 90%; */
   background-color: rgba(255, 255, 255, 0.5);
 
   box-shadow: 1px 1px 8px rgba(0, 0, 0, 0.6);
@@ -225,11 +273,17 @@ input {
   grid-row: 1/2;
   grid-column: 2/3;
   border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: rgba(4, 55, 132, 0.548);
 }
+
 .humidity_and_windspeed_section {
   margin: 4px 4px;
 
-  /* height: 90%; */
   background-color: rgba(255, 255, 255, 0.5);
 
   box-shadow: 1px 1px 8px rgba(0, 0, 0, 0.6);
@@ -237,11 +291,28 @@ input {
   grid-row: 2/3;
   grid-column: 2/3;
   border-radius: 20px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: rgba(4, 55, 132, 0.548);
+}
+.humidity {
+  border-bottom: 2px solid rgba(0, 0, 255, 0.282);
+}
+.windspeed {
+  border-bottom: 2px solid rgba(0, 0, 255, 0.282);
+}
+label[for="miles"] {
+  font-size: 1rem;
 }
 .sunrise_and_sunset_section {
   margin: 4px 4px;
 
-  /* height: 90%; */
   background-color: rgba(255, 255, 255, 0.5);
 
   box-shadow: 1px 1px 8px rgba(0, 0, 0, 0.6);
@@ -249,4 +320,17 @@ input {
   grid-row: 3/4;
   grid-column: 2/3;
   border-radius: 20px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: rgba(4, 55, 132, 0.548);
+}
+.sunrise,
+.sunset {
+  border-bottom: 2px solid rgba(0, 0, 255, 0.282);
 }
