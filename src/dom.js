@@ -2,8 +2,11 @@ import { format } from "date-fns";
 
 import { fahrenheitToCelcius, mileToKilometre } from "./unitConvert.js";
 
+import img from "./assets/icon.png";
+
 export function renderTodaySection() {
   if (localStorage.getItem("weatherObject") != null) {
+    document.querySelector(".icon_one").src = img;
     const weatherObject = JSON.parse(localStorage.getItem("weatherObject"));
     console.log(weatherObject);
     document.querySelector(".city").textContent = weatherObject.city + ",";
@@ -141,4 +144,6 @@ export function renderTomorrowSection() {
 
   document.querySelector(".tomorrow_condition").textContent =
     `${weatherObject.condition}`;
+
+  document.querySelector(".icon_two").src = img;
 }

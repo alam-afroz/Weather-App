@@ -244,7 +244,7 @@ input[type="checkbox"]:checked {
   border-radius: 20px;
 
   display: grid;
-  grid-template-rows: 20% 10% 10% 10% 50%;
+  grid-template-rows: 20% 10% 10% 10% 40%;
   justify-items: center;
   align-items: center;
   gap: 12px;
@@ -257,7 +257,18 @@ input[type="checkbox"]:checked {
 
   grid-row: 1/2;
 }
-
+.tomorrow_date {
+  grid-row: 2/3;
+}
+.tomorrow_temp {
+  grid-row: 3/4;
+}
+.icon_two_container {
+  grid-row: 5/6;
+}
+.icon_two {
+  transform: scaleX(-1);
+}
 .tomorrow_date,
 .tomorrow_temp,
 .tomorrow_condition {
@@ -336,4 +347,11 @@ label[for="miles"] {
 }
 .hide {
   display: none;
+}
+.today_section:hover,
+.tomorrow_section:hover,
+.sunrise_and_sunset_section:hover,
+.humidity_and_windspeed_section:hover,
+.feels_like_section:hover {
+  background-color: rgba(255, 255, 255, 0.2);
 }
