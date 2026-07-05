@@ -8,6 +8,8 @@ import {
   changeWindspeedUnit,
   renderSunriseAndSunsetSection,
   renderTomorrowSection,
+  renderIconOne,
+  temperatureUI,
 } from "./dom.js";
 
 import { getInputLocation, removeInputErrorMessage } from "./input.js";
@@ -26,9 +28,16 @@ function handleForEmptyLocalStorage() {
 }
 handleForEmptyLocalStorage();
 
-getInputLocation();
+const weatherData = JSON.parse(localStorage.getItem("weatherObject"));
+console.log(weatherData);
+if (weatherData.condition === "Rain, Overcast") {
+  document.querySelector(".icon").dataset.state = "overcast";
+}
 
+getInputLocation();
+temperatureUI();
 renderTodaySection();
+renderIconOne();
 renderFeelsLikeSection();
 renderHumidityAndWindspeedSection();
 

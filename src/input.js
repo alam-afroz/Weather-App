@@ -7,6 +7,8 @@ import {
   changeWindspeedUnit,
   renderSunriseAndSunsetSection,
   renderTomorrowSection,
+  renderIconOne,
+  temperatureUI,
 } from "./dom.js";
 
 export function getInputLocation() {
@@ -21,12 +23,12 @@ export function getInputLocation() {
 
     await getWeatherForLocation(e.target[0].value);
     document.querySelector(".weather_box").classList.remove("hide");
-
+    changeTemperatureUnit();
     renderTodaySection();
     renderFeelsLikeSection();
     renderHumidityAndWindspeedSection();
-
-    changeTemperatureUnit();
+    renderIconOne();
+    temperatureUI();
     changeWindspeedUnit();
     renderSunriseAndSunsetSection();
     renderTomorrowSection();

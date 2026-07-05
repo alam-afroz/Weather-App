@@ -1,12 +1,40 @@
 import { format } from "date-fns";
 
-import { fahrenheitToCelcius, mileToKilometre } from "./unitConvert.js";
+import {
+  fahrenheitToCelcius,
+  mileToKilometre,
+  celciusToFahrenheit,
+} from "./unitConvert.js";
 
-import img from "./assets/icon.png";
+import overcast from "./assets/overcast.png";
+import rain from "./assets/rain.png";
+import clear from "./assets/clear.png";
+import partially_cloud from "./assets/partially_cloud.png";
+
+export function renderIconOne() {
+  const weatherObject = JSON.parse(localStorage.getItem("weatherObject"));
+  console.log(weatherObject);
+
+  if (weatherObject.condition === "Rain, Overcast") {
+    document.querySelector(".icon_one").src = rain;
+    document.querySelector(".icon_two").src = rain;
+  }
+  if (weatherObject.condition === "Overcast") {
+    document.querySelector(".icon_one").src = overcast;
+    document.querySelector(".icon_two").src = overcast;
+  }
+  if (weatherObject.condition === "Clear") {
+    document.querySelector(".icon_one").src = clear;
+    document.querySelector(".icon_two").src = clear;
+  }
+  if (weatherObject.condition === "Partially cloudy") {
+    document.querySelector(".icon_one").src = partially_cloud;
+    document.querySelector(".icon_two").src = partially_cloud;
+  }
+}
 
 export function renderTodaySection() {
   if (localStorage.getItem("weatherObject") != null) {
-    document.querySelector(".icon_one").src = img;
     const weatherObject = JSON.parse(localStorage.getItem("weatherObject"));
     console.log(weatherObject);
     document.querySelector(".city").textContent = weatherObject.city + ",";
@@ -20,9 +48,10 @@ export function renderTodaySection() {
 }
 
 export function changeTemperatureUnit() {
-  if (localStorage.getItem("weatherObject") === null) {
-    return;
-  }
+  // if (localStorage.getItem("weatherObject") === null) {
+  //   return;
+  // }
+
   document.getElementById("celcius").addEventListener("change", () => {
     if (
       !document.getElementById("celcius").checked &&
@@ -59,6 +88,8 @@ export function changeTemperatureUnit() {
 
       document.querySelector(".temperature_value").textContent =
         weatherObject.temperature;
+
+      console.log(weatherObject.temperature);
       document.querySelector(".temperature_unit").textContent = "F";
 
       document.querySelector(".feels_like").textContent =
@@ -144,6 +175,21 @@ export function renderTomorrowSection() {
 
   document.querySelector(".tomorrow_condition").textContent =
     `${weatherObject.condition}`;
+}
 
-  document.querySelector(".icon_two").src = img;
+export function temperatureUI() {
+  const weatherObject = JSON.parse(localStorage.getItem("weatherObject"));
+  console.log(weatherObject);
+
+  if (weatherObject.temperature < 32) {
+    document.querySelector(".container").dataset.state = "freezing";
+  } else if (weatherObject.temperature < 64 && weatherObject.temperature > 32) {
+    document.querySelector(".container").dataset.state = "cold";
+  } else if (weatherObject.temperature < 75 && weatherObject.temperature > 64) {
+    document.querySelector(".container").dataset.state = "mild";
+  } else if (weatherObject.temperature < 99 && weatherObject.temperature > 75) {
+    document.querySelector(".container").dataset.state = "warm";
+  } else if (weatherObject.temperature > 99) {
+    document.querySelector(".container").dataset.state = "hot";
+  }
 }
