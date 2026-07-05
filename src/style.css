@@ -334,3 +334,6 @@ label[for="miles"] {
 .sunset {
   border-bottom: 2px solid rgba(0, 0, 255, 0.282);
 }
+.hide {
+  display: none;
+}

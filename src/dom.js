@@ -3,18 +3,23 @@ import { format } from "date-fns";
 import { fahrenheitToCelcius, mileToKilometre } from "./unitConvert.js";
 
 export function renderTodaySection() {
-  const weatherObject = JSON.parse(localStorage.getItem("weatherObject"));
-  console.log(weatherObject);
-  document.querySelector(".city").textContent = weatherObject.city + ",";
-  let today = `${weatherObject.today}T${weatherObject.timestamp}Z`;
-  let date = new Date(today);
-  document.querySelector(".today").textContent = format(date, "dd MMM yyyy");
-  document.querySelector(".temperature_value").textContent =
-    fahrenheitToCelcius(weatherObject.temperature);
-  document.querySelector(".condition").textContent = weatherObject.condition;
+  if (localStorage.getItem("weatherObject") != null) {
+    const weatherObject = JSON.parse(localStorage.getItem("weatherObject"));
+    console.log(weatherObject);
+    document.querySelector(".city").textContent = weatherObject.city + ",";
+    let today = `${weatherObject.today}T${weatherObject.timestamp}Z`;
+    let date = new Date(today);
+    document.querySelector(".today").textContent = format(date, "dd MMM yyyy");
+    document.querySelector(".temperature_value").textContent =
+      fahrenheitToCelcius(weatherObject.temperature);
+    document.querySelector(".condition").textContent = weatherObject.condition;
+  }
 }
 
 export function changeTemperatureUnit() {
+  if (localStorage.getItem("weatherObject") === null) {
+    return;
+  }
   document.getElementById("celcius").addEventListener("change", () => {
     if (
       !document.getElementById("celcius").checked &&
@@ -67,6 +72,9 @@ export function changeTemperatureUnit() {
 }
 
 export function renderFeelsLikeSection() {
+  if (localStorage.getItem("weatherObject") === null) {
+    return;
+  }
   const weatherObject = JSON.parse(localStorage.getItem("weatherObject"));
   console.log(weatherObject);
   document.querySelector(".feels_like").textContent =
@@ -74,6 +82,9 @@ export function renderFeelsLikeSection() {
 }
 
 export function renderHumidityAndWindspeedSection() {
+  if (localStorage.getItem("weatherObject") === null) {
+    return;
+  }
   const weatherObject = JSON.parse(localStorage.getItem("weatherObject"));
   console.log(weatherObject);
   document.querySelector(".humidity").textContent =
@@ -83,6 +94,9 @@ export function renderHumidityAndWindspeedSection() {
 }
 
 export function changeWindspeedUnit() {
+  if (localStorage.getItem("weatherObject") === null) {
+    return;
+  }
   document.getElementById("miles").addEventListener("change", () => {
     if (document.getElementById("miles").checked) {
       const weatherObject = JSON.parse(localStorage.getItem("weatherObject"));
@@ -101,6 +115,9 @@ export function changeWindspeedUnit() {
 }
 
 export function renderSunriseAndSunsetSection() {
+  if (localStorage.getItem("weatherObject") === null) {
+    return;
+  }
   const weatherObject = JSON.parse(localStorage.getItem("weatherObject"));
   console.log(weatherObject);
   document.querySelector(".sunrise").textContent =
@@ -110,6 +127,9 @@ export function renderSunriseAndSunsetSection() {
 }
 
 export function renderTomorrowSection() {
+  if (localStorage.getItem("weatherObject") === null) {
+    return;
+  }
   const weatherObject = JSON.parse(localStorage.getItem("weatherObject"));
   console.log(weatherObject);
 

@@ -20,6 +20,9 @@ async function fetchDataForLocation(location) {
 
 async function getWeatherForLocation(location) {
   try {
+    if (location === null) {
+      return;
+    }
     let locationData = await fetchDataForLocation(location);
     console.log(locationData);
     const locationWeather = {

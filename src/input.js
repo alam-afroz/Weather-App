@@ -1,5 +1,13 @@
 import { getWeatherForLocation } from "./weather.js";
-import { renderTodaySection } from "./dom.js";
+import {
+  renderTodaySection,
+  renderFeelsLikeSection,
+  renderHumidityAndWindspeedSection,
+  changeTemperatureUnit,
+  changeWindspeedUnit,
+  renderSunriseAndSunsetSection,
+  renderTomorrowSection,
+} from "./dom.js";
 
 export function getInputLocation() {
   const form = document.querySelector("form");
@@ -12,7 +20,16 @@ export function getInputLocation() {
     }
 
     await getWeatherForLocation(e.target[0].value);
+    document.querySelector(".weather_box").classList.remove("hide");
+
     renderTodaySection();
+    renderFeelsLikeSection();
+    renderHumidityAndWindspeedSection();
+
+    changeTemperatureUnit();
+    changeWindspeedUnit();
+    renderSunriseAndSunsetSection();
+    renderTomorrowSection();
 
     form.reset();
   });
