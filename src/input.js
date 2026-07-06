@@ -9,6 +9,8 @@ import {
   renderTomorrowSection,
   renderIconOne,
   temperatureUI,
+  fahrenheitUnitChecked,
+  milesUnitChecked,
 } from "./dom.js";
 
 export function getInputLocation() {
@@ -23,16 +25,16 @@ export function getInputLocation() {
 
     await getWeatherForLocation(e.target[0].value);
     document.querySelector(".weather_box").classList.remove("hide");
-    changeTemperatureUnit();
+
     renderTodaySection();
     renderFeelsLikeSection();
     renderHumidityAndWindspeedSection();
     renderIconOne();
     temperatureUI();
-    changeWindspeedUnit();
     renderSunriseAndSunsetSection();
     renderTomorrowSection();
-
+    fahrenheitUnitChecked();
+    milesUnitChecked();
     form.reset();
   });
 }

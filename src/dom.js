@@ -12,6 +12,9 @@ import clear from "./assets/clear.png";
 import partially_cloud from "./assets/partially_cloud.png";
 
 export function renderIconOne() {
+  if (localStorage.getItem("weatherObject") === null) {
+    return;
+  }
   const weatherObject = JSON.parse(localStorage.getItem("weatherObject"));
   console.log(weatherObject);
 
@@ -48,18 +51,11 @@ export function renderTodaySection() {
 }
 
 export function changeTemperatureUnit() {
-  // if (localStorage.getItem("weatherObject") === null) {
-  //   return;
-  // }
+  if (localStorage.getItem("weatherObject") === null) {
+    return;
+  }
 
   document.getElementById("celcius").addEventListener("change", () => {
-    if (
-      !document.getElementById("celcius").checked &&
-      !document.getElementById("fahrenheit").checked
-    ) {
-      return;
-    }
-
     if (document.getElementById("celcius").checked) {
       document.getElementById("fahrenheit").checked = false;
 
@@ -82,26 +78,7 @@ export function changeTemperatureUnit() {
     }
   });
   document.getElementById("fahrenheit").addEventListener("change", () => {
-    if (document.getElementById("fahrenheit").checked) {
-      document.getElementById("celcius").checked = false;
-      const weatherObject = JSON.parse(localStorage.getItem("weatherObject"));
-
-      document.querySelector(".temperature_value").textContent =
-        weatherObject.temperature;
-
-      console.log(weatherObject.temperature);
-      document.querySelector(".temperature_unit").textContent = "F";
-
-      document.querySelector(".feels_like").textContent =
-        `Feels like : ${weatherObject.feelsLike}`;
-
-      document.querySelector(".feels_like_unit").textContent = "F";
-
-      document.querySelector(".tomorrow_temperature").textContent =
-        `Temperature : ${weatherObject.temperature}`;
-
-      document.querySelector(".tomorrow_temperature_unit").textContent = "F";
-    }
+    fahrenheitUnitChecked();
   });
 }
 
@@ -132,19 +109,7 @@ export function changeWindspeedUnit() {
     return;
   }
   document.getElementById("miles").addEventListener("change", () => {
-    if (document.getElementById("miles").checked) {
-      const weatherObject = JSON.parse(localStorage.getItem("weatherObject"));
-
-      document.querySelector(".windspeed").textContent = ` Wind : ${
-        weatherObject.windSpeed
-      } miles/h`;
-    }
-    if (!document.getElementById("miles").checked) {
-      const weatherObject = JSON.parse(localStorage.getItem("weatherObject"));
-
-      document.querySelector(".windspeed").textContent =
-        ` Wind : ${mileToKilometre(weatherObject.windSpeed)} km/h`;
-    }
+    milesUnitChecked();
   });
 }
 
@@ -178,6 +143,9 @@ export function renderTomorrowSection() {
 }
 
 export function temperatureUI() {
+  if (localStorage.getItem("weatherObject") === null) {
+    return;
+  }
   const weatherObject = JSON.parse(localStorage.getItem("weatherObject"));
   console.log(weatherObject);
 
@@ -191,5 +159,44 @@ export function temperatureUI() {
     document.querySelector(".container").dataset.state = "warm";
   } else if (weatherObject.temperature > 99) {
     document.querySelector(".container").dataset.state = "hot";
+  }
+}
+
+export function fahrenheitUnitChecked() {
+  if (document.getElementById("fahrenheit").checked) {
+    document.getElementById("celcius").checked = false;
+    const weatherObject = JSON.parse(localStorage.getItem("weatherObject"));
+
+    document.querySelector(".temperature_value").textContent =
+      weatherObject.temperature;
+
+    console.log(weatherObject.temperature);
+    document.querySelector(".temperature_unit").textContent = "F";
+
+    document.querySelector(".feels_like").textContent =
+      `Feels like : ${weatherObject.feelsLike}`;
+
+    document.querySelector(".feels_like_unit").textContent = "F";
+
+    document.querySelector(".tomorrow_temperature").textContent =
+      `Temperature : ${weatherObject.temperature}`;
+
+    document.querySelector(".tomorrow_temperature_unit").textContent = "F";
+  }
+}
+
+export function milesUnitChecked() {
+  if (document.getElementById("miles").checked) {
+    const weatherObject = JSON.parse(localStorage.getItem("weatherObject"));
+
+    document.querySelector(".windspeed").textContent = ` Wind : ${
+      weatherObject.windSpeed
+    } miles/h`;
+  }
+  if (!document.getElementById("miles").checked) {
+    const weatherObject = JSON.parse(localStorage.getItem("weatherObject"));
+
+    document.querySelector(".windspeed").textContent =
+      ` Wind : ${mileToKilometre(weatherObject.windSpeed)} km/h`;
   }
 }

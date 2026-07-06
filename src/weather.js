@@ -44,7 +44,6 @@ async function getWeatherForLocation(location) {
 
     localStorage.setItem("weatherObject", JSON.stringify(locationWeather));
   } catch (e) {
-    // alert("city name wrong");
     errorMessage();
   }
 }

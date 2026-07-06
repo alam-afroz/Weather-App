@@ -10,6 +10,7 @@ import {
   renderTomorrowSection,
   renderIconOne,
   temperatureUI,
+  fahrenheitUnitChecked,
 } from "./dom.js";
 
 import { getInputLocation, removeInputErrorMessage } from "./input.js";
@@ -27,12 +28,6 @@ function handleForEmptyLocalStorage() {
   }
 }
 handleForEmptyLocalStorage();
-
-const weatherData = JSON.parse(localStorage.getItem("weatherObject"));
-console.log(weatherData);
-if (weatherData.condition === "Rain, Overcast") {
-  document.querySelector(".icon").dataset.state = "overcast";
-}
 
 getInputLocation();
 temperatureUI();
