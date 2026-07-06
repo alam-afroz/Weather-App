@@ -164,6 +164,7 @@ input[type="text"] {
   grid-template-rows: 1fr 1fr 1fr;
 }
 .today_section {
+  margin: 6px 12px;
   background-color: rgba(255, 255, 255, 0.5);
 
   box-shadow: 1px 1px 8px var(--weather-box-color);
@@ -248,7 +249,7 @@ input[type="checkbox"]:checked {
 }
 
 .tomorrow_section {
-  margin: 0px 4px;
+  margin: 6px 12px;
 
   background-color: rgba(255, 255, 255, 0.5);
 
@@ -265,7 +266,7 @@ input[type="checkbox"]:checked {
   gap: 12px;
   font-size: 1.3rem;
   font-weight: bold;
-  color: rgba(55, 4, 132, 0.548);
+  color: rgba(17, 4, 132, 0.548);
 }
 .tomorrow {
   font-size: 2rem;
@@ -284,13 +285,9 @@ input[type="checkbox"]:checked {
 .icon_two {
   transform: scaleX(-1);
 }
-.tomorrow_date,
-.tomorrow_temp,
-.tomorrow_condition {
-  border-bottom: 2px solid rgba(76, 0, 255, 0.282);
-}
+
 .feels_like_section {
-  margin: 4px 4px;
+  margin: 10px 8px;
 
   background-color: rgba(255, 255, 255, 0.5);
 
@@ -308,7 +305,7 @@ input[type="checkbox"]:checked {
 }
 
 .humidity_and_windspeed_section {
-  margin: 4px 4px;
+  margin: 10px 8px;
 
   background-color: rgba(255, 255, 255, 0.5);
 
@@ -327,17 +324,12 @@ input[type="checkbox"]:checked {
   font-weight: bold;
   color: rgba(4, 55, 132, 0.548);
 }
-.humidity {
-  border-bottom: 2px solid rgba(0, 0, 255, 0.282);
-}
-.windspeed {
-  border-bottom: 2px solid rgba(0, 0, 255, 0.282);
-}
+
 label[for="miles"] {
   font-size: 1rem;
 }
 .sunrise_and_sunset_section {
-  margin: 4px 4px;
+  margin: 10px 8px;
 
   background-color: rgba(255, 255, 255, 0.5);
 
@@ -355,10 +347,6 @@ label[for="miles"] {
   font-size: 1.2rem;
   font-weight: bold;
   color: rgba(4, 55, 132, 0.548);
-}
-.sunrise,
-.sunset {
-  border-bottom: 2px solid rgba(0, 0, 255, 0.282);
 }
 .hide {
   display: none;

@@ -10,7 +10,8 @@
 
 - Search City and weather information is shown.
 
-**The Code & Learning**
+- [Live Preview](https://alam-afroz.github.io/Weather-App/)
+  **The Code & Learning**
 
 - This project is build to practice fetching and performing operations on API response using _async await functions_ with fetch()
 
@@ -18,6 +19,8 @@
 
 - Weather data provided by [VisualCrossing](https://www.visualcrossing.com/)
 
-- Logo made by me using [Figma](https://www.figma.com/)
+- Logo and icons made by me using [Figma](https://www.figma.com/)
+
+- Background image taken by [Me](https://github.com/alam-afroz)
 
 - Fonts by [Google Fonts](https://fonts.google.com/).
