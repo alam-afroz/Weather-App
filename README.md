@@ -11,11 +11,12 @@
 - Search City and weather information is shown.
 
 - [Live Preview](https://alam-afroz.github.io/Weather-App/)
-  **The Code & Learning**
+
+**The Code & Learning**
 
 - This project is build to practice fetching and performing operations on API response using _async await functions_ with fetch()
 
-**Acknowlegment**
+**Acknowledgement**
 
 - Weather data provided by [VisualCrossing](https://www.visualcrossing.com/)
 
