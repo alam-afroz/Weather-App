@@ -2,7 +2,7 @@
 
 ## A Weather App to fetch weather data and show to it to user
 
-![](/src/assets/weather_here.png)
+![](/src/assets/weather_app.png)
 
 **The App**
 
